@@ -94,6 +94,7 @@ public class State implements android.os.Parcelable {
     public Set<Integer> excludedUserIds = Collections.emptySet();
 
     public boolean localOnly;
+    public boolean limitedStorageAccessMode;
 
     public boolean openableOnly;
     public boolean restrictScopeStorage;
@@ -202,6 +203,7 @@ public class State implements android.os.Parcelable {
         out.writeStringArray(acceptMimes);
         out.writeInt(allowMultiple ? 1 : 0);
         out.writeInt(localOnly ? 1 : 0);
+        out.writeInt(limitedStorageAccessMode ? 1 : 0);
         DurableUtils.writeToParcel(out, stack);
         out.writeMap(dirConfigs);
         out.writeList(excludedAuthorities);
@@ -223,6 +225,7 @@ public class State implements android.os.Parcelable {
                 + ", acceptMimes=" + Arrays.toString(acceptMimes)
                 + ", allowMultiple=" + allowMultiple
                 + ", localOnly=" + localOnly
+                + ", limitedStorageAccessMode=" + limitedStorageAccessMode
                 + ", stack=" + stack
                 + ", dirConfigs=" + dirConfigs
                 + ", excludedAuthorities=" + excludedAuthorities
@@ -246,6 +249,7 @@ public class State implements android.os.Parcelable {
             state.acceptMimes = in.createStringArray();
             state.allowMultiple = in.readInt() != 0;
             state.localOnly = in.readInt() != 0;
+            state.limitedStorageAccessMode = in.readInt() != 0;
             DurableUtils.readFromParcel(in, state.stack);
             in.readMap(state.dirConfigs, loader);
             in.readList(state.excludedAuthorities, loader);

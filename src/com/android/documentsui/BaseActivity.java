@@ -581,6 +581,11 @@ public abstract class BaseActivity
 
         state.sortModel = SortModel.createModel();
         state.localOnly = intent.getBooleanExtra(Intent.EXTRA_LOCAL_ONLY, false);
+        state.limitedStorageAccessMode = intent.getBooleanExtra(
+                "android.intent.extra.LIMITED_STORAGE_ACCESS_MODE", false);
+        if (state.limitedStorageAccessMode) {
+            state.localOnly = true;
+        }
         state.excludedAuthorities = getExcludedAuthorities();
         state.restrictScopeStorage = Shared.shouldRestrictStorageAccessFramework(this);
         state.showHiddenFiles = LocalPreferences.getShowHiddenFiles(

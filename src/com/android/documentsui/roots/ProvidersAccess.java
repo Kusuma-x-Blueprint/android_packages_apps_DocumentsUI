@@ -120,6 +120,12 @@ public interface ProvidersAccess {
                 continue;
             }
 
+            if (state.limitedStorageAccessMode
+                    && !"com.android.externalstorage.documents".equals(root.authority)) {
+                if (VERBOSE) Log.v(tag, "Excluding non-shared-storage root in limited mode.");
+                continue;
+            }
+
             if (state.localOnly && !root.isLocalOnly()) {
                 if (VERBOSE) Log.v(tag, "Excluding root because: unwanted non-local device.");
                 continue;
